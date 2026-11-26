@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta
+      name="description"
+      content="Minto giúp bạn sắp xếp công việc cá nhân theo cách nhẹ nhàng và tập trung hơn."
+    />
+    <title>Minto — Không gian làm việc của bạn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Minto trang chủ">
+          <span class="brand-mark">m</span>
+          <span>minto<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">KHÔNG GIAN CỦA BẠN</div>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <button class="nav-link active" data-view="overview">
+            <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+            Tổng quan
+          </button>
+          <button class="nav-link" data-view="tasks">
+            <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="m3.5 6 .8.8L5.8 5M3.5 12l.8.8 1.5-1.8M3.5 18l.8.8 1.5-1.8"/></svg></span>
+            Tất cả công việc
+            <span class="nav-count" id="task-count">0</span>
+          </button>
+          <button class="nav-link" data-view="habits">
+            <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
+            Thói quen
+            <span class="nav-count" id="habit-nav-count">0</span>
+          </button>
+          <button class="nav-link" data-view="rewards">
+            <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>
+            Quà &amp; điểm
+            <span class="nav-count" id="point-nav-count">0</span>
+          </button>
+          <button class="nav-link" data-view="profile">
+            <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.2 3.2-5 7-5s6.5 1.8 7 5"/></svg></span>
+            Hồ sơ cá nhân
+          </button>
+        </nav>
+
+        <div class="sidebar-tip">
+          <div class="tip-sparkle">✳</div>
+          <p class="tip-title">Một chút mỗi ngày</p>
+          <p class="tip-copy">Tiến bộ nhỏ vẫn là tiến bộ. Hãy bắt đầu với một việc thôi nhé.</p>
+          <div class="tip-progress"><span></span></div>
+          <div class="tip-foot"><span>Thói quen tập trung</span><strong>01 / 03</strong></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="connection-status"><span class="status-dot"></span><span id="storage-label">Chế độ dùng thử</span></div>
+          <button class="account-card" id="account-button">
+            <span class="avatar" id="sidebar-avatar">A</span>
+            <span class="account-info"><strong id="sidebar-name">An Nguyễn</strong><small id="sidebar-email">Không gian cá nhân</small></span>
+            <span class="account-menu">···</span>
+          </button>
+          <button class="sidebar-logout hidden" id="sidebar-logout" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+            Đăng xuất
+          </button>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop hidden" id="sidebar-backdrop" type="button" aria-label="Đóng menu"></button>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Mở menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Không gian cá nhân</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Tổng quan</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="points-chip" id="points-chip" aria-label="Mở cửa hàng quà">
+              <span class="points-chip-star">✦</span><strong id="points-balance">0</strong><small>điểm</small>
+            </button>
+            <button class="icon-button" id="search-focus" aria-label="Tìm công việc">
+              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            </button>
+            <button class="user-chip" id="top-user-button"><span class="avatar avatar-small" id="top-avatar">A</span><span id="top-user-name">An Nguyễn</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view-panel active" id="overview-view">
+            <div class="welcome-row">
+              <div class="welcome-main">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span> THỨ <span id="weekday-label">TƯ</span>, <span id="date-label"></span></p>
+                  <h1>Chào buổi sáng, <span id="welcome-name">An</span> <span class="wave">✦</span></h1>
+                  <p class="welcome-copy">Mỗi ngày là một cơ hội mới. Hôm nay bạn muốn hoàn thành điều gì?</p>
+                </div>
+                <button class="primary-button" id="add-task-main"><span class="plus">+</span> Tạo công việc</button>
+                <section class="weekly-progress-card" aria-label="Tiến độ công việc trong tuần">
+                  <div class="weekly-progress-top">
+                    <div><strong>Tiến độ tuần</strong><span id="weekly-progress-copy">Chưa có công việc trong tuần này</span></div>
+                    <strong class="weekly-current-percent" id="weekly-current-percent">0%</strong>
+                  </div>
+                  <div class="weekly-chart" id="weekly-progress-chart" role="img" aria-label="Biểu đồ phần trăm công việc hoàn thành từ thứ Hai đến Chủ nhật"></div>
+                </section>
+              </div>
+              <section class="daily-progress-card" aria-label="Tiến độ công việc hôm nay">
+                <strong class="daily-progress-title">Tiến độ hôm nay</strong>
+                <div class="daily-progress-body">
+                  <div class="daily-progress-ring" id="daily-progress-ring" role="progressbar" aria-label="Tiến độ hoàn thành trong ngày" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="daily-progress-percent">0%</span>
+                  </div>
+                  <span class="daily-progress-copy" id="daily-progress-copy">Chưa có việc hôm nay</span>
+                </div>
+              </section>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card stat-highlight">
+                <div class="stat-top"><span>Việc cần làm</span><span class="stat-icon mint-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/><path d="M20 12a8 8 0 1 1-3.2-6.4"/></svg></span></div>
+                <div class="stat-value" id="stat-todo">0</div>
+                <div class="stat-caption"><span class="caption-dot green"></span><span id="stat-todo-copy">Cùng bắt đầu nhé</span></div>
+                <div class="stat-decoration"></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>Đã hoàn thành</span><span class="stat-icon peach-icon"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></svg></span></div>
+                <div class="stat-value" id="stat-done">0</div>
+                <div class="stat-caption"><span class="caption-dot peach"></span><span>Việc đã xong</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>Ưu tiên cao</span><span class="stat-icon lavender-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span></div>
+                <div class="stat-value" id="stat-priority">0</div>
+                <div class="stat-caption"><span class="caption-dot purple"></span><span>Đừng quên ưu tiên</span></div>
+              </article>
+            </div>
+
+            <div class="content-grid">
+              <section class="panel tasks-panel">
+                <div class="panel-heading">
+                  <div><h2>Việc của bạn</h2><p>Công việc và thói quen cần làm mỗi ngày</p></div>
+                  <div class="task-panel-actions">
+                    <button class="text-button" id="overview-add-habit">+ Tạo thói quen</button>
+                    <button class="text-button" data-navigate="tasks">Xem tất cả <span>↗</span></button>
+                  </div>
+                </div>
+                <div class="task-filters" role="tablist" aria-label="Lọc công việc">
+                  <button class="filter-chip active" data-filter="all">Tất cả <span id="filter-all-count">0</span></button>
+                  <button class="filter-chip" data-filter="today">Hôm nay</button>
+                  <button class="filter-chip" data-filter="upcoming">Sắp tới</button>
+                </div>
+                <div class="task-list" id="overview-task-list"></div>
+                <div class="empty-state hidden" id="overview-empty">
+                  <div class="empty-illustration">✳</div><strong>Không có việc nào ở đây</strong><span>Thêm công việc hoặc tạo thói quen để bắt đầu ngày mới.</span>
+                  <button class="text-button" id="empty-add-button">+ Tạo công việc đầu tiên</button>
+                </div>
+              </section>
+
+              <aside class="panel focus-panel">
+                <div class="panel-heading focus-heading"><div><h2>Nhịp điệu của bạn</h2><p>Một chút tập trung mỗi ngày</p></div><span class="focus-menu">···</span></div>
+                <div class="weekly-focus-summary">
+                  <div class="weekly-focus-top"><span>Đã hoàn thành tuần này</span><strong id="weekly-focus-percent">0%</strong></div>
+                  <div class="weekly-focus-track"><span id="weekly-focus-fill"></span></div>
+                  <p id="weekly-focus-copy">0 / 0 công việc</p>
+                </div>
+                <div class="focus-summary">
+                  <div class="focus-summary-icon">✦</div><div><strong id="focus-message">Khởi đầu thật nhẹ nhàng</strong><span id="focus-submessage">Hoàn thành một việc nhỏ hôm nay nhé.</span></div>
+                </div>
+                <div class="quote-card"><span class="quote-mark">“</span><p>“Bạn không cần nhìn thấy toàn bộ cầu thang, chỉ cần bước bước đầu tiên.”</p><span>— Martin Luther King Jr.</span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="tasks-view">
+            <div class="page-title-row">
+              <div><p class="eyebrow">SẮP XẾP NGÀY CỦA BẠN</p><h1>Tất cả công việc</h1><p class="welcome-copy">Quản lý mọi việc cần làm theo cách của riêng bạn.</p></div>
+              <button class="primary-button" id="add-task-list"><span class="plus">+</span> Tạo công việc</button>
+            </div>
+            <div class="panel manage-panel">
+              <div class="manage-toolbar">
+                <div class="manage-title"><h2>Danh sách công việc</h2><span class="total-pill" id="manage-total">0 mục</span></div>
+                <div class="manage-controls">
+                  <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="task-search" type="search" placeholder="Tìm công việc..." aria-label="Tìm công việc" /></label>
+                  <select class="select-control" id="status-filter" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="todo">Cần làm</option><option value="done">Hoàn thành</option></select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="task-table">
+                  <thead><tr><th>CÔNG VIỆC</th><th>PHÂN LOẠI</th><th>HẠN HOÀN THÀNH</th><th>ĐỘ KHÓ / ĐIỂM</th><th>ƯU TIÊN</th><th>TRẠNG THÁI</th><th></th></tr></thead>
+                  <tbody id="manage-task-list"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="manage-empty"><div class="empty-illustration">⌕</div><strong>Chưa tìm thấy công việc</strong><span>Thử đổi từ khóa hoặc bộ lọc của bạn.</span></div>
+            </div>
+          </section>
+
+          <section class="view-panel" id="habits-view">
+            <div class="page-title-row">
+              <div><p class="eyebrow">DUY TRÌ NHỮNG ĐIỀU TỐT MỖI NGÀY</p><h1>Thói quen</h1><p class="welcome-copy">Tạo một lần, đánh dấu hoàn thành mỗi ngày.</p></div>
+              <button class="primary-button" id="add-habit-page"><span class="plus">+</span> Tạo thói quen</button>
+            </div>
+            <div class="panel habit-panel">
+              <div class="panel-heading habit-panel-heading">
+                <div><h2>Thói quen hằng ngày</h2><p>Tiến độ làm mới vào ngày mới; điểm được cộng tối đa một lần mỗi ngày.</p></div>
+                <span class="total-pill" id="habit-today-summary">0 / 0 hôm nay</span>
+              </div>
+              <div class="habit-list" id="habit-list"></div>
+              <div class="empty-state hidden" id="habits-empty">
+                <div class="empty-illustration">✓</div><strong>Chưa có thói quen nào</strong><span>Tạo thói quen một lần để tiếp tục theo dõi mỗi ngày.</span>
+                <button class="text-button" id="empty-add-habit">+ Tạo thói quen đầu tiên</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="view-panel" id="rewards-view">
+            <div class="page-title-row">
+              <div><p class="eyebrow">ĐỘNG LỰC CHO MỖI BƯỚC TIẾN</p><h1>Quà &amp; điểm</h1><p class="welcome-copy">Hoàn thành công việc, tích điểm và tự thưởng cho mình.</p></div>
+              <button class="primary-button" id="add-reward-page"><span class="plus">+</span> Tạo phần quà</button>
+            </div>
+            <section class="panel points-hero">
+              <div class="points-total-block">
+                <span class="points-hero-icon">✦</span>
+                <div><p class="eyebrow">SỐ ĐIỂM HIỆN CÓ</p><div class="points-total-line"><strong id="reward-balance">0</strong><span>điểm</span></div><p class="points-hero-copy">Đổi lấy những phần thưởng do chính bạn chọn.</p></div>
+              </div>
+              <div class="earning-guide">
+                <strong>Công việc càng khó, điểm càng cao</strong>
+                <div><span class="earning-level easy"><i></i>Dễ <b>+1</b></span><span class="earning-level medium"><i></i>Vừa <b>+2</b></span><span class="earning-level hard"><i></i>Khó <b>+3</b></span></div>
+              </div>
+            </section>
+            <div class="reward-layout">
+              <section class="panel reward-shop-panel">
+                <div class="panel-heading"><div><h2>Phần thưởng của bạn</h2><p>Tạo phần quà nhỏ để có thêm động lực mỗi ngày.</p></div><span class="total-pill" id="reward-total">0 phần quà</span></div>
+                <div class="reward-grid" id="reward-list"></div>
+                <div class="empty-state hidden" id="rewards-empty"><div class="empty-illustration">✦</div><strong>Chưa có phần quà nào</strong><span>Hãy tự tạo phần thưởng đầu tiên cho mình.</span><button class="text-button" id="empty-add-reward">+ Tạo phần quà</button></div>
+              </section>
+              <aside class="panel redemption-panel">
+                <div class="panel-heading"><div><h2>Lịch sử đổi quà</h2><p>Những món quà bạn đã tự thưởng</p></div></div>
+                <div class="redemption-list" id="redemption-history"></div>
+                <div class="empty-state hidden redemption-empty" id="redemption-empty"><div class="empty-illustration">↗</div><strong>Chưa đổi quà lần nào</strong><span>Phần thưởng đầu tiên đang chờ bạn.</span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="profile-view">
+            <div class="page-title-row">
+              <div><p class="eyebrow">GÓC RIÊNG CỦA BẠN</p><h1>Hồ sơ cá nhân</h1><p class="welcome-copy">Cập nhật thông tin để không gian này thật sự là của bạn.</p></div>
+            </div>
+            <div class="panel profile-panel">
+              <div class="profile-banner"><div class="profile-avatar" id="profile-avatar">A</div><div><h2 id="profile-display-name">An Nguyễn</h2><p id="profile-display-email">Không gian cá nhân</p></div><span class="profile-badge">✦ Thành viên Minto</span></div>
+              <form id="profile-form" class="profile-form">
+                <div class="form-section-title"><strong>Thông tin cơ bản</strong><span>Chỉ bạn mới có thể xem thông tin này</span></div>
+                <label class="field-label">Tên hiển thị<input id="profile-name" type="text" maxlength="60" placeholder="Tên của bạn" required /></label>
+                <label class="field-label">Email<input id="profile-email" type="email" disabled /></label>
+                <div class="profile-form-footer"><span id="profile-message" class="form-message"></span><button class="primary-button" type="submit">Lưu thay đổi</button></div>
+              </form>
+              <div class="profile-actions"><div><strong>Tài khoản</strong><span id="auth-description">Đang sử dụng không gian demo trên thiết bị này.</span></div><button class="secondary-button" id="auth-action">Đăng nhập / đăng ký</button></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="task-modal" role="presentation">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+        <div class="modal-header"><div><p class="eyebrow">THÊM ĐIỀU QUAN TRỌNG</p><h2 id="task-modal-title">Tạo công việc</h2></div><button class="icon-button close-modal" aria-label="Đóng">×</button></div>
+        <form id="task-form">
+          <input id="task-id" type="hidden" />
+          <label class="field-label">Tên công việc<input id="task-title" type="text" maxlength="100" placeholder="Ví dụ: Hoàn thành bài tập Toán" required /></label>
+          <label class="field-label">Ghi chú <span class="optional">(không bắt buộc)</span><textarea id="task-description" rows="3" maxlength="400" placeholder="Thêm một vài chi tiết..."></textarea></label>
+          <div class="form-row">
+            <label class="field-label">Ngày đến hạn<input id="task-date" type="date" /></label>
+            <label class="field-label">Phân loại<select id="task-category"><option>Học tập</option><option>Cá nhân</option><option>Công việc</option><option>Sức khỏe</option><option>Khác</option></select></label>
+          </div>
+          <div class="form-row">
+            <label class="field-label">Độ khó<select id="task-difficulty"><option value="easy">Dễ · +1 điểm</option><option value="medium">Vừa · +2 điểm</option><option value="hard">Khó · +3 điểm</option></select></label>
+            <label class="field-label">Mức độ ưu tiên<select id="task-priority"><option value="medium">Vừa phải</option><option value="high">Cao</option><option value="low">Thấp</option></select></label>
+          </div>
+          <div class="modal-footer"><button class="secondary-button close-modal" type="button">Hủy</button><button class="primary-button" type="submit" id="save-task-button">Lưu công việc</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="reward-modal" role="presentation">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reward-modal-title">
+        <div class="modal-header"><div><p class="eyebrow">TỰ TẠO ĐỘNG LỰC</p><h2 id="reward-modal-title">Tạo phần quà</h2></div><button class="icon-button close-modal" aria-label="Đóng">×</button></div>
+        <form id="reward-form">
+          <input id="reward-id" type="hidden" />
+          <label class="field-label">Tên phần quà<input id="reward-name" type="text" maxlength="70" placeholder="Ví dụ: Xem một tập phim yêu thích" required /></label>
+          <label class="field-label">Mô tả <span class="optional">(không bắt buộc)</span><textarea id="reward-description" rows="3" maxlength="200" placeholder="Mô tả phần thưởng của bạn..."></textarea></label>
+          <label class="field-label">Giá đổi<input id="reward-cost" type="number" min="1" max="100000" step="1" placeholder="Ví dụ: 10" required /></label>
+          <div class="modal-footer"><button class="secondary-button close-modal" type="button">Hủy</button><button class="primary-button" type="submit" id="save-reward-button">Lưu phần quà</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="habit-modal" role="presentation">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+        <div class="modal-header"><div><p class="eyebrow">NUÔI DƯỠNG THÓI QUEN TỐT</p><h2 id="habit-modal-title">Tạo thói quen</h2></div><button class="icon-button close-modal" aria-label="Đóng">×</button></div>
+        <form id="habit-form">
+          <input id="habit-id" type="hidden" />
+          <label class="field-label">Tên thói quen<input id="habit-name" type="text" maxlength="100" placeholder="Ví dụ: Đọc sách 20 phút" required /></label>
+          <label class="field-label">Ghi chú <span class="optional">(không bắt buộc)</span><textarea id="habit-description" rows="3" maxlength="300" placeholder="Thêm một vài chi tiết..."></textarea></label>
+          <label class="field-label">Độ khó<select id="habit-difficulty"><option value="easy">Dễ · +1 điểm mỗi ngày</option><option value="medium">Vừa · +2 điểm mỗi ngày</option><option value="hard">Khó · +3 điểm mỗi ngày</option></select></label>
+          <div class="modal-footer"><button class="secondary-button close-modal" type="button">Hủy</button><button class="primary-button" type="submit" id="save-habit-button">Lưu thói quen</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="auth-modal" role="presentation">
+      <section class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="modal-header"><div><p class="eyebrow">KHÔNG GIAN CỦA RIÊNG BẠN</p><h2 id="auth-title">Chào mừng đến với Minto</h2></div><button class="icon-button close-modal" aria-label="Đóng">×</button></div>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Đăng nhập</button><button class="auth-tab" data-auth-mode="register">Tạo tài khoản</button></div>
+        <form id="auth-form">
+          <label class="field-label auth-name-field hidden">Tên hiển thị<input id="auth-name" type="text" maxlength="60" placeholder="Tên của bạn" /></label>
+          <label class="field-label">Email<input id="auth-email" type="email" autocomplete="email" placeholder="ban@email.com" required /></label>
+          <label class="field-label">Mật khẩu<input id="auth-password" type="password" minlength="6" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" required /></label>
+          <div class="auth-error" id="auth-error" role="alert"></div>
+          <button class="primary-button auth-submit" type="submit" id="auth-submit">Đăng nhập</button>
+        </form>
+        <p class="auth-note" id="auth-note">Dữ liệu của bạn sẽ được đồng bộ riêng tư trên tài khoản Firebase.</p>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="auth-gate hidden" id="auth-gate">
+      <div class="gate-card"><a class="brand gate-brand" href="#"><span class="brand-mark">m</span><span>minto<span class="brand-period">.</span></span></a><div class="gate-visual">✳</div><p class="eyebrow">KHÔNG GIAN CỦA RIÊNG BẠN</p><h1>Một ngày gọn gàng<br />bắt đầu từ đây.</h1><p>Đăng nhập để tiếp tục sắp xếp công việc và giữ mọi tiến độ luôn bên bạn.</p><button class="primary-button" id="gate-login">Đăng nhập / đăng ký</button></div>
+    </div>
+  </body>
+</html>
